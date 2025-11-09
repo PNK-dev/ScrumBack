@@ -1,0 +1,14 @@
+spring:
+  # ... otras configuraciones (application.name, cloud, etc.)
+  datasource:
+    # Asegúrate de que el nombre de tu esquema sea 'db_formularios' y que esté en tu instancia local (3306)
+    url: jdbc:mysql://localhost:3306/db_formularios?useSSL=false&serverTimezone=UTC
+    # ¡IMPORTANTE! Reemplaza con tus credenciales reales de MySQL
+    username: user_db
+    password: password_db
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # 'update' creará automáticamente las tablas Formulario, Pregunta y OpcionPregunta si no existen.
+      ddl-auto: update
+    show-sql: true

@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        register: true
+        prefer-ip-address: true
+        service-name: ${spring.application.name}
+      client:
+        simple:
+          instances:
+            ms-practicas:
+              - uri: http://localhost:8090
+            ms-usuarios:
+              - uri: http://localhost:8091

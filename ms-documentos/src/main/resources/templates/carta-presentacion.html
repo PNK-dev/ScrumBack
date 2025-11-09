@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${asunto}">Carta</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2.5cm 2.5cm 3cm 2.5cm;
+    }
+
+    body { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 12pt; line-height: 1.35; }
+    .container { width: 100%; }
+
+    .header {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
+    }
+    .header .logo { width: 120px; }
+    .header .titles { flex: 1; }
+    .uni { font-weight: 700; font-size: 14pt; letter-spacing: 0.5px; }
+    .school { font-weight: 700; font-size: 12pt; color: #004a8d; }
+    .program { font-weight: 600; font-size: 11.5pt; color: #222; }
+
+    .slogan { text-align: center; font-style: italic; margin: 6px 0 14px 0; font-size: 11pt; }
+
+    .date { text-align: right; margin: 6px 0 16px 0; }
+    .subject { font-weight: 700; margin: 10px 0 18px 0; }
+    .subject .uline { text-decoration: underline; }
+
+    .to { margin: 0 0 16px 0; }
+    .to .name { font-weight: 700; text-transform: uppercase; }
+    .to .company { text-transform: uppercase; letter-spacing: 1px; }
+    .to .pres { margin-top: 2px; }
+
+    /* Cuerpo */
+    p { margin: 0 0 10px 0; text-align: justify; }
+    .highlight { font-weight: 700; }
+    .code { font-weight: 700; }
+    .space { height: 8px; }
+
+    /* Firmas y sellos */
+    .signatures {
+      display: grid; grid-template-columns: 1fr 2fr; column-gap: 24px; align-items: center; margin-top: 26px;
+    }
+    .seal { text-align: center; }
+    .seal img { width: 95px; opacity: 0.9; }
+    .sig { text-align: center; }
+    .sig .line { margin-top: 60px; border-top: 1px solid #333; width: 80%; margin-left: auto; margin-right: auto; }
+    .sig .name { font-weight: 700; margin-top: 6px; }
+    .sig .role { font-size: 10.5pt; color: #333; }
+    .sig img { width: 160px; margin-top: 8px; }
+
+    /* Pie de página */
+    .footer {
+      position: fixed; left: 0; right: 0; bottom: 1.3cm;
+      text-align: center; font-size: 9.5pt; color: #666;
+    }
+
+    /* Utilitarios */
+    .small { font-size: 10.5pt; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Encabezado con logo e identificadores -->
+    <div class="header">
+      <img class="logo" th:src="${logoDataUri}" alt="Logo UPeU" />
+      <div class="titles">
+        <div class="uni" th:text="${uniNombre ?: 'UNIVERSIDAD PERUANA UNIÓN'}">UNIVERSIDAD PERUANA UNIÓN</div>
+        <div class="school" th:text="${facultad ?: 'ESCUELA DE INGENIERÍA DE SISTEMAS'}">ESCUELA DE INGENIERÍA DE SISTEMAS</div>
+        <div class="program small" th:text="${programa ?: 'FACULTAD DE INGENIERÍA Y ARQUITECTURA'}">FACULTAD DE INGENIERÍA Y ARQUITECTURA</div>
+      </div>
+    </div>
+
+    <!-- Eslogan -->
+    <div class="slogan" th:text="${eslogan ?: '“Año de la recuperación y consolidación de la Economía Peruana”'}">
+      “Año de la recuperación y consolidación de la Economía Peruana”
+    </div>
+
+    <!-- Fecha / Lugar -->
+    <div class="date" th:text="${lugarFecha}">Lima, Ñaña, 22 de septiembre del 2025</div>
+
+    <!-- Asunto / Carta N° -->
+    <div class="subject">
+      <span class="uline">Carta N°</span>
+      <span th:text="${numeroCarta}">0022-2025/UPeU-FIA-INGENIERÍA DE SISTEMAS-PPP</span>
+    </div>
+
+    <!-- Destinatario -->
+    <div class="to">
+      <div class="name" th:text="${destinatarioNombre}">Ing. EMILIANO DIAZ MORI</div>
+      <div class="role" th:text="${destinatarioCargo}">GERENTE GENERAL</div>
+      <div class="company" th:text="${destinatarioEmpresa}">DUGITAL DESIGN GROUP S.A.C.</div>
+      <div class="pres">Presente.-</div>
+    </div>
+
+    <!-- Cuerpo -->
+    <p>De mi especial consideración:</p>
+
+    <p>
+      Es un placer saludarle y desearle nuestros mejores deseos de bienestar y prosperidad en su vida profesional como en su vida personal.
+    </p>
+
+    <p>
+      Es grato presentarle al estudiante <span class="highlight" th:text="${alumnoNombre}">Joe Miguel Vilca Bayona</span>
+      con código de matrícula <span class="code" th:text="${alumnoCodigo}">202310697</span> del
+      <span th:text="${alumnoCiclo}">VI</span> Ciclo de la E.P.
+      <span th:text="${escuelaProfesional}">Ingeniería de Sistemas</span> de la
+      <span th:text="${facultad ?: 'Facultad de Ingeniería y Arquitectura'}">Facultad de Ingeniería y Arquitectura</span>
+      de la <span th:text="${universidad ?: 'Universidad Peruana Unión'}">Universidad Peruana Unión</span>,
+      quien tiene una oportunidad para realizar sus Prácticas Pre Profesionales, en el área de
+      <span th:text="${areaPracticas}">Fábrica de Software</span> de la distinguida entidad que usted representa.
+    </p>
+
+    <p>
+      Quedo muy agradecido por su gentil atención y por su apoyo que brinda a nuestros futuros profesionales.
+    </p>
+
+    <p>Cordialmente,</p>
+
+    <div class="signatures">
+      <div class="seal">
+        <img th:src="${selloDataUri}" alt="Sello" />
+      </div>
+      <div class="sig">
+        <img th:if="${firmaImagen != null}" th:src="${firmaImagen}" alt="Firma" />
+        <div class="line"></div>
+        <div class="name" th:text="${firmanteNombre}">Ing. Roger Elvis Ccahuantico</div>
+        <div class="role" th:text="${firmanteCargo}">DIRECTOR DE EP INGENIERÍA DE SISTEMAS</div>
+        <div class="role" th:text="${firmanteUnidad}">FACULTAD DE INGENIERÍA Y ARQUITECTURA</div>
+      </div>
+    </div>
+
+    <div class="footer" th:text="${piePagina ?: 'Villa Unión – Ñaña, altura Km. 19 de la Carretera Central, Lurigancho – Chosica, Lima 15, Perú | Teléfono: (01) 618 6300 | www.upeu.edu.pe'}">
+      Dirección / Teléfono / Web
+    </div>
+  </div>
+</body>
+</html>
