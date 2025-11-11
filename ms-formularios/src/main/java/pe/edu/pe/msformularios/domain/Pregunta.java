@@ -2,8 +2,7 @@ package pe.edu.pe.msformularios.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
-import pe.edu.pe.msformularios.domain.enums.TipoPregunta;
-
+import pe.edu.pe.msformularios.domain.enums.TipoPregunta; // Asumiendo que el enum está en domain.enums
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,20 +22,17 @@ public class Pregunta {
     @Column(nullable = false, length = 500)
     private String textoPregunta;
 
-    // Almacena el tipo de pregunta como String ('ELECCION_MULTIPLE', 'TEXTO_ABIERTO', etc.)
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TipoPregunta tipoPregunta;
 
-    // Relación: Muchas preguntas pertenecen a un solo Formulario
+    // Relación ManyToOne: Muchas preguntas pertenecen a un formulario (Lazy loading)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formulario_id", nullable = false)
     private Formulario formulario;
 
-    // Relación: Una pregunta puede tener muchas Opciones (solo si aplica el tipo)
-    // El cascade es clave: si eliminas la pregunta, se eliminan sus opciones.
-    // El orphanRemoval asegura que si una opción se desvincula de la lista, se elimine de la DB.
+    // Relación OneToMany: Eliminación en cascada y manejo de huérfanos para opciones
     @OneToMany(mappedBy = "pregunta", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default // <--- SOLUCIÓN: Asegura que el builder inicialice esta lista
+    @Builder.Default // Asegura la inicialización de la lista de opciones
     private List<OpcionPregunta> opciones = new ArrayList<>();
 }

@@ -146,6 +146,24 @@ public class FormularioServiceImpl implements FormularioService {
 
         return FormularioResponseDTO.fromEntity(formularioActualizado);
     }
+    @Override
+    @Transactional
+    public void eliminarFormulario(Long id) {
+
+        // 1. Verificar si el formulario existe
+        if (!formularioRepository.existsById(id)) {
+            // Si no existe, lanza 404 Not Found
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Formulario con ID " + id + " no encontrado para eliminar"
+            );
+        }
+
+        // 2. Eliminar el formulario por ID.
+        // La configuración CascadeType.ALL y orphanRemoval=true se encargará
+        // de borrar las preguntas y opciones relacionadas automáticamente.
+        formularioRepository.deleteById(id);
+    }
 
     // ======================================================
     // MÉTODO AUXILIAR: CREAR PREGUNTA CON OPCIONES

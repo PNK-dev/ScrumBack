@@ -13,4 +13,7 @@ public interface FormularioService {
     FormularioResponseDTO crearFormulario(FormularioRequestDTO dto);
     FormularioResponseDTO obtenerFormularioPorId(Long id);
     FormularioResponseDTO actualizarFormulario(Long id, FormularioRequestDTO dto);
+
+    // Nuevo método: Eliminar un formulario por su ID
+    void eliminarFormulario(Long id);
 }

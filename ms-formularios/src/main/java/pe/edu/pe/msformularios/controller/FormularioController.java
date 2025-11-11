@@ -65,4 +65,12 @@ public class FormularioController {
         // Retorna el estado HTTP 200 (OK)
         return ResponseEntity.ok(responseDTO);
     }
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT) // Retorna 204 No Content en caso de éxito
+    public void eliminarFormulario(@PathVariable Long id) {
+
+        formularioService.eliminarFormulario(id);
+
+        // No retorna cuerpo (void), solo el estado 204.
+    }
 }
